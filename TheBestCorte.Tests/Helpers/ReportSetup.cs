@@ -1,8 +1,9 @@
 using AventStack.ExtentReports;
 using AventStack.ExtentReports.Reporter;
 using NUnit.Framework;
+using TheBestCorte.Tests.Helpers;
 
-namespace TheBestCorte.Tests.Helpers;
+namespace TheBestCorte.Tests;
 
 [SetUpFixture]
 public class ReportSetup
