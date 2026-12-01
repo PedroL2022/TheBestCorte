@@ -1,0 +1,49 @@
+:root {
+    --navy: #1d2a44;
+    --paper: #f6f7f9;
+    --pole-red: #b3282d;
+    --pole-red-dark: #8f1f23;
+}
+
+body {
+    background: var(--paper);
+    color: #1b1f27;
+}
+
+.site-nav {
+    background: var(--navy);
+    border-bottom: 4px solid var(--pole-red);
+}
+
+.navbar-brand {
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+.btn-accent {
+    background: var(--pole-red);
+    border-color: var(--pole-red);
+    color: #fff;
+}
+
+.btn-accent:hover,
+.btn-accent:focus {
+    background: var(--pole-red-dark);
+    border-color: var(--pole-red-dark);
+    color: #fff;
+}
+
+.hero {
+    padding: 4rem 0;
+    max-width: 40rem;
+}
+
+.hero h1 {
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 1rem;
+}
+
+.table thead th {
+    border-bottom: 2px solid var(--navy);
+}

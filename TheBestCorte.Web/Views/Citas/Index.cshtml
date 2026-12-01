@@ -1,0 +1,52 @@
+@model IEnumerable<Cita>
+@{
+    ViewData["Title"] = "Citas";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="mb-0">Citas</h2>
+    <a class="btn btn-accent" id="btn-nueva-cita" asp-action="Create">Nueva cita</a>
+</div>
+
+@if (TempData["Mensaje"] != null)
+{
+    <div class="alert alert-success" id="mensaje">@TempData["Mensaje"]</div>
+}
+
+@if (!Model.Any())
+{
+    <p class="text-muted">Todavía no hay citas. Crea la primera con “Nueva cita”.</p>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table align-middle" id="tabla-citas">
+            <thead>
+                <tr>
+                    <th>Cliente</th>
+                    <th>Teléfono</th>
+                    <th>Servicio</th>
+                    <th>Fecha y hora</th>
+                    <th>Notas</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var c in Model)
+                {
+                    <tr>
+                        <td>@c.Cliente</td>
+                        <td>@c.Telefono</td>
+                        <td>@c.Servicio</td>
+                        <td>@c.FechaHora?.ToString("dd/MM/yyyy hh:mm tt")</td>
+                        <td>@c.Notas</td>
+                        <td class="text-end">
+                            <a class="btn btn-sm btn-outline-dark" asp-action="Edit" asp-route-id="@c.Id">Editar</a>
+                            <a class="btn btn-sm btn-outline-danger" asp-action="Delete" asp-route-id="@c.Id">Eliminar</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

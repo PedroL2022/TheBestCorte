@@ -1,0 +1,16 @@
+@{
+    ViewData["Title"] = "Inicio";
+}
+
+<section class="hero">
+    <h1>Tu próximo corte, a la hora que quieras</h1>
+    <p class="lead">Agenda y administra las citas de la barbería en un solo lugar.</p>
+    @if (User.Identity.IsAuthenticated)
+    {
+        <a class="btn btn-accent btn-lg" asp-controller="Citas" asp-action="Index">Ver citas</a>
+    }
+    else
+    {
+        <a class="btn btn-accent btn-lg" asp-controller="Account" asp-action="Login">Iniciar sesión</a>
+    }
+</section>

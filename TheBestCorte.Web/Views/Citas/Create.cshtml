@@ -1,0 +1,19 @@
+@model Cita
+@{
+    ViewData["Title"] = "Nueva cita";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <h2 class="mb-3">Nueva cita</h2>
+        <form asp-action="Create" method="post">
+            <partial name="_CitaForm" model="Model" />
+            <button type="submit" id="btn-guardar" class="btn btn-accent">Guardar cita</button>
+            <a class="btn btn-link" asp-action="Index">Cancelar</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

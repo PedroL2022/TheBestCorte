@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="TheBestCorte.Tests/TheBestCorte.Tests.csproj" />
+  <Project Path="TheBestCorte.Web/TheBestCorte.Web.csproj" />
+</Solution>

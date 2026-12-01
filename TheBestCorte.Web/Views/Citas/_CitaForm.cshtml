@@ -1,0 +1,35 @@
+@model Cita
+
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+<div class="mb-3">
+    <label asp-for="Cliente" class="form-label"></label>
+    <input asp-for="Cliente" class="form-control" />
+    <span asp-validation-for="Cliente" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="Telefono" class="form-label"></label>
+    <input asp-for="Telefono" class="form-control" />
+    <span asp-validation-for="Telefono" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="Servicio" class="form-label"></label>
+    <select asp-for="Servicio" asp-items="(SelectList)ViewBag.Servicios" class="form-select">
+        <option value="">Selecciona un servicio</option>
+    </select>
+    <span asp-validation-for="Servicio" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="FechaHora" class="form-label"></label>
+    <input asp-for="FechaHora" class="form-control" />
+    <span asp-validation-for="FechaHora" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="Notas" class="form-label"></label>
+    <textarea asp-for="Notas" class="form-control" rows="3"></textarea>
+    <span asp-validation-for="Notas" class="text-danger"></span>
+</div>
