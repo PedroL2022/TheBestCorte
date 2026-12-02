@@ -45,8 +45,7 @@ public abstract class BaseTest
 
     // ---------- Esperas ----------
 
-    // Reintenta la condición hasta que se cumpla o pase el tiempo.
-    // Ignora errores típicos de páginas que se están recargando.
+    // Reintenta la condición hasta que se cumpla o pase el tiempo.s
     protected bool Esperar(Func<bool> condicion, int segundos = 8)
     {
         var fin = DateTime.Now.AddSeconds(segundos);
@@ -117,7 +116,12 @@ public abstract class BaseTest
     protected void ClicEnFila(string cliente, string enlace)
     {
         driver.Navigate().GoToUrl(BaseUrl + "/Citas");
-        FilasDeCliente(cliente)[0].FindElement(By.LinkText(enlace)).Click();
+        var boton = FilasDeCliente(cliente)[0].FindElement(By.LinkText(enlace));
+        var js = (IJavaScriptExecutor)driver;
+
+        js.ExecuteScript("arguments[0].scrollIntoView({block: 'center'});", boton);
+        try { boton.Click(); }
+        catch (ElementClickInterceptedException) { js.ExecuteScript("arguments[0].click();", boton); }
     }
 
     protected string TextoPagina() => driver.FindElement(By.TagName("body")).Text;
