@@ -43,6 +43,25 @@ public abstract class BaseTest
         driver.Dispose();
     }
 
+    // ---------- Esperas ----------
+
+    // Reintenta la condición hasta que se cumpla o pase el tiempo.
+    // Ignora errores típicos de páginas que se están recargando.
+    protected bool Esperar(Func<bool> condicion, int segundos = 8)
+    {
+        var fin = DateTime.Now.AddSeconds(segundos);
+        while (DateTime.Now < fin)
+        {
+            try { if (condicion()) return true; }
+            catch (WebDriverException) { }
+            Thread.Sleep(200);
+        }
+        return false;
+    }
+
+    protected bool EsperarTexto(string texto, int segundos = 8) =>
+        Esperar(() => TextoPagina().Contains(texto), segundos);
+
     // ---------- Acciones reutilizables ----------
 
     protected void IniciarSesion(string correo = "admin@thebestcorte.com", string clave = "Admin123")
@@ -51,6 +70,10 @@ public abstract class BaseTest
         driver.FindElement(By.Id("Email")).SendKeys(correo);
         driver.FindElement(By.Id("Password")).SendKeys(clave);
         driver.FindElement(By.Id("btn-login")).Click();
+
+        // Espera la respuesta del servidor: entra a Citas o muestra el error
+        Esperar(() => driver.Url.Contains("/Citas")
+            || driver.FindElements(By.CssSelector(".validation-summary-errors")).Count > 0);
     }
 
     protected void CrearCita(string cliente, string telefono, string servicio, DateTime fecha, string notas = "")
@@ -62,7 +85,16 @@ public abstract class BaseTest
         EscribirFecha(fecha);
         if (!string.IsNullOrEmpty(notas))
             driver.FindElement(By.Id("Notas")).SendKeys(notas);
+        GuardarYEsperar();
+    }
+
+    // Pulsa Guardar y espera a que salga del formulario o aparezca un error de validación
+    protected void GuardarYEsperar()
+    {
         driver.FindElement(By.Id("btn-guardar")).Click();
+        Esperar(() =>
+            (!driver.Url.Contains("/Citas/Create") && !driver.Url.Contains("/Citas/Edit"))
+            || driver.FindElements(By.CssSelector(".field-validation-error")).Count > 0);
     }
 
     protected void ElegirServicio(string servicio) =>
@@ -92,11 +124,9 @@ public abstract class BaseTest
 
     // ---------- Datos de prueba únicos ----------
 
-    // Fecha futura aleatoria (2030+) para que nunca choque con otra cita a la hora de la prueba
     protected static DateTime FechaUnica() =>
         new DateTime(2030, 1, 1).AddMinutes(Random.Shared.Next(0, 5_000_000));
 
-    // Nombre con la longitud exacta pedida y único en cada ejecución
     protected static string NombreUnico(int largo)
     {
         string id = Guid.NewGuid().ToString("N").Substring(0, 8);
