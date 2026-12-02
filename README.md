@@ -11,8 +11,6 @@
 
 TheBestCorte es una aplicación web para agendar citas en una barbería. Tiene inicio de sesión y un CRUD de citas (crear, ver, editar y eliminar). Está hecha en C# (ASP.NET Core MVC) con base de datos SQLite.
 
-Las pruebas están escritas a mano con **Selenium WebDriver en C#** (NUnit). **No utilice para nada el Selenium IDE**.
-
 ## Cómo ejecutar la aplicación
 
 Necesitas tener instalado el .NET 8 SDK.
