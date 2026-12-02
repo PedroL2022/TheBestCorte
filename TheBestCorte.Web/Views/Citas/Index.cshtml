@@ -35,11 +35,11 @@ else
                 @foreach (var c in Model)
                 {
                     <tr>
-                        <td>@c.Cliente</td>
-                        <td>@c.Telefono</td>
+                        <td><span class="celda-una-linea" title="@c.Cliente">@c.Cliente</span></td>
+                        <td class="text-nowrap">@c.Telefono</td>
                         <td>@c.Servicio</td>
                         <td>@c.FechaHora?.ToString("dd/MM/yyyy hh:mm tt")</td>
-                        <td>@c.Notas</td>
+                        <td><span class="nota-texto" title="@c.Notas">@c.Notas</span></td>
                         <td class="text-end">
                             <a class="btn btn-sm btn-outline-dark" asp-action="Edit" asp-route-id="@c.Id">Editar</a>
                             <a class="btn btn-sm btn-outline-danger" asp-action="Delete" asp-route-id="@c.Id">Eliminar</a>
